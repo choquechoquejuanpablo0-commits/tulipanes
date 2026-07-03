@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Un campo de tulipanes amarillos para ti</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Patrick+Hand&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ===================== INTRO ===================== -->
+<div class="intro" id="intro">
+  <div class="intro-sun"></div>
+  <p class="intro-text">abriendo un campo de tulipanes para ti<span class="dots"><span>.</span><span>.</span><span>.</span></span></p>
+</div>
+
+<!-- decoración: florecitas amarillas flotando -->
+<div class="daisy-field" id="daisyField" aria-hidden="true"></div>
+
+<!-- ===================== HERO ===================== -->
+<header class="hero">
+  <div class="sky">
+    <div class="sun"></div>
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+    <div class="cloud c3"></div>
+  </div>
+
+  <div class="hero-content">
+    <p class="eyebrow">un campo solo para ti 🌷</p>
+    <h1 class="hero-title">Tulipanes amarillos<br><span>para una amiga como tú</span></h1>
+    <p class="hero-sub">No encontré cómo decirte todo esto de una sola vez, así que mejor te dejo un campo entero para que lo descubras flor por flor.</p>
+    <button class="scroll-cue" id="scrollCue">
+      <span>ir al campo</span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 4v16m0 0l-6-6m6 6l6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+
+  <div class="hero-hill"></div>
+</header>
+
+<main>
+<!-- ===================== CAMPO DE TULIPANES ===================== -->
+<section class="field-section" id="fieldSection">
+  <p class="section-eyebrow">01 — el campo</p>
+  <h2 class="section-title">Corta un tulipán y lee lo que dice</h2>
+  <p class="section-desc">Cada uno tiene un mensaje distinto para ti. Los que cortes se irán guardando en tu florero, ahí abajo.</p>
+
+  <div class="field" id="field"><!-- tulipanes generados por JS --></div>
+</section>
+
+<!-- florero flotante -->
+<div class="vase-widget" id="vaseWidget">
+  <div class="vase-count"><span id="vaseCount">0</span>/<span id="vaseTotal">10</span></div>
+  <div class="vase">
+    <div class="vase-flowers" id="vaseFlowers"></div>
+    <div class="vase-body"></div>
+  </div>
+</div>
+
+<!-- ===================== TARJETA PERSONALIZADA ===================== -->
+<section class="note-section" id="noteSection">
+  <p class="section-eyebrow">02 — tu nota</p>
+  <h2 class="section-title">Déjale algo escrito por ti</h2>
+  <p class="section-desc">Escribe su nombre y arma una notita para acompañar el ramo. Puedes probar distintos mensajes hasta encontrar el que más le quede.</p>
+
+  <div class="note-maker">
+    <label for="friendName">Nombre de tu amiga</label>
+    <input type="text" id="friendName" placeholder="Escribe su nombre..." maxlength="30">
+    <div class="maker-actions">
+      <button class="btn btn-primary" id="generateNote">Escribir nota</button>
+      <button class="btn btn-ghost" id="shuffleNote" style="display:none;">Otro mensaje</button>
+    </div>
+  </div>
+
+  <div class="note-card" id="noteCard" hidden>
+    <div class="note-tulip">
+      <div class="tulip-mini">
+        <div class="tulip-head"><div class="tp l"></div><div class="tp c"></div><div class="tp r"></div></div>
+        <div class="tulip-stem"></div>
+      </div>
+    </div>
+    <p class="note-to">Para <span id="noteToName">—</span></p>
+    <p class="note-message" id="noteMessage"></p>
+    <button class="btn btn-copy" id="copyNote">Copiar mensaje</button>
+    <span class="copy-toast" id="copyToast">copiado ✓</span>
+  </div>
+</section>
+
+<!-- ===================== RAMO FINAL ===================== -->
+<section class="final-section" id="finalSection">
+  <p class="section-eyebrow">03 — el ramo completo</p>
+  <h2 class="section-title">Todo tu ramo, listo para regalar</h2>
+  <div class="final-vase">
+    <div class="final-flowers" id="finalFlowers"></div>
+    <div class="final-vase-body"></div>
+  </div>
+  <p class="final-caption">Los tulipanes amarillos hablan de pensamientos alegres. Espero que estos te alcancen para todo un año de buenos días.</p>
+  <button class="btn btn-primary" id="regrowBtn">Volver a sembrar el campo</button>
+</section>
+</main>
+
+<footer class="site-footer">
+  <p>Hecho con cariño para alguien que merece un campo entero de flores. 🌼</p>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>

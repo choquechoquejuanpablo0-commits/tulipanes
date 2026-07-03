@@ -1,0 +1,405 @@
+/* =========================================================
+   CAMPO DE TULIPANES AMARILLOS — hoja de estilos
+   Paleta:
+   --sky-top:    #FFE8C7  cielo amanecer (arriba)
+   --sky-bottom: #FFF6D8  cielo amanecer (abajo)
+   --sun:        #FFD166  sol
+   --tulip:      #FFC93C  pétalo de tulipán
+   --tulip-deep: #F2A100  sombra del pétalo
+   --grass:      #A8C686  pasto claro
+   --grass-deep: #7FA457  pasto oscuro
+   --leaf:       #6B9B37  hojas / tallo
+   --coral:      #FF8B67  acento cálido (notas/ribbons)
+   --ink:        #2E3B23  texto principal (verde oscuro cálido)
+   ========================================================= */
+
+:root{
+  --sky-top: #FFE8C7;
+  --sky-mid: #FFF1D2;
+  --sky-bottom: #FFF6D8;
+  --sun: #FFD166;
+  --sun-glow: #FFE9A8;
+  --tulip: #FFC93C;
+  --tulip-light: #FFE07A;
+  --tulip-deep: #F2A100;
+  --grass: #C7DB9C;
+  --grass-deep: #92B563;
+  --leaf: #6B9B37;
+  --leaf-deep: #517428;
+  --coral: #FF8B67;
+  --coral-deep: #E56A46;
+  --ink: #2E3B23;
+  --ink-soft: #6b7a55;
+  --paper: #FFFDF6;
+
+  --font-display: "Baloo 2", cursive;
+  --font-hand: "Patrick Hand", cursive;
+  --font-body: "Quicksand", sans-serif;
+}
+
+*{ box-sizing: border-box; }
+html{ scroll-behavior: smooth; }
+
+body{
+  margin:0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{ animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}
+
+h1,h2,h3{ font-family: var(--font-display); margin:0; color: var(--ink); }
+button{ font-family: var(--font-body); cursor: pointer; }
+
+/* ---------------- intro ---------------- */
+.intro{
+  position: fixed; inset:0; z-index: 100;
+  background: radial-gradient(circle at 50% 55%, var(--sun-glow), var(--sky-top) 65%);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  animation: introOut .6s ease 1.6s forwards;
+}
+.intro-sun{
+  width: 70px; height: 70px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff, var(--sun) 60%, var(--tulip-deep) 100%);
+  box-shadow: 0 0 40px rgba(255,209,102,0.7);
+  animation: sunRise 1.5s ease forwards;
+  margin-bottom: 1.4rem;
+}
+@keyframes sunRise{ 0%{ transform: translateY(50px) scale(.6); opacity:0;} 100%{ transform: translateY(0) scale(1); opacity:1; } }
+.intro-text{ font-family: var(--font-hand); font-size: 1.4rem; color: var(--ink); }
+.dots span{ animation: dotBlink 1.2s infinite; opacity:0; }
+.dots span:nth-child(1){ animation-delay: .1s; }
+.dots span:nth-child(2){ animation-delay: .3s; }
+.dots span:nth-child(3){ animation-delay: .5s; }
+@keyframes dotBlink{ 0%,100%{ opacity:0;} 50%{ opacity:1;} }
+@keyframes introOut{ to{ opacity:0; visibility:hidden; } }
+
+/* ---------------- decoración: florecitas amarillas ---------------- */
+.daisy-field{ position: fixed; inset:0; pointer-events:none; z-index: 2; overflow:hidden; }
+.daisy{
+  position:absolute;
+  width: 16px; height:16px;
+  animation: daisyFloat linear infinite;
+  opacity: .75;
+}
+.daisy .petal-ring{ position:relative; width:100%; height:100%; }
+.daisy .dpetal{
+  position:absolute; width: 7px; height: 7px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #FFF3C4, var(--tulip) 80%);
+  top: 50%; left:50%; transform-origin: center;
+}
+.daisy .dpetal:nth-child(1){ transform: translate(-50%,-150%); }
+.daisy .dpetal:nth-child(2){ transform: translate(20%,-90%) rotate(72deg) translateY(-4px); }
+.daisy .dpetal:nth-child(3){ transform: translate(20%,10%) rotate(144deg) translateY(-4px); }
+.daisy .dpetal:nth-child(4){ transform: translate(-70%,10%) rotate(216deg) translateY(-4px); }
+.daisy .dpetal:nth-child(5){ transform: translate(-90%,-90%) rotate(288deg) translateY(-4px); }
+.daisy .dcenter{
+  position:absolute; top:50%; left:50%; width: 6px; height:6px; border-radius:50%;
+  background: var(--tulip-deep); transform: translate(-50%,-50%); z-index:2;
+}
+@keyframes daisyFloat{
+  0%{ transform: translateY(0) rotate(0deg); }
+  100%{ transform: translateY(-140vh) rotate(180deg); }
+}
+
+/* ---------------- hero ---------------- */
+.hero{
+  position: relative;
+  min-height: 100svh;
+  display:flex; flex-direction:column;
+  overflow:hidden;
+  background: linear-gradient(180deg, var(--sky-top), var(--sky-mid) 55%, var(--sky-bottom));
+}
+.sky{ position:absolute; inset:0; z-index:0; }
+.sun{
+  position:absolute; top: 12%; right: 14%;
+  width: 110px; height:110px; border-radius:50%;
+  background: radial-gradient(circle at 35% 30%, #fff, var(--sun) 55%, var(--tulip-deep) 100%);
+  box-shadow: 0 0 70px rgba(255,209,102,0.55);
+}
+.cloud{
+  position:absolute; background: #fff; border-radius: 50px;
+  opacity: .8;
+  animation: driftCloud linear infinite;
+}
+.cloud::before, .cloud::after{ content:""; position:absolute; background:#fff; border-radius:50%; }
+.c1{ width:90px; height:28px; top:16%; left:-10%; animation-duration: 70s; }
+.c1::before{ width:44px; height:44px; top:-20px; left:10px; }
+.c1::after{ width:34px; height:34px; top:-14px; left:46px; }
+.c2{ width:60px; height:20px; top:30%; left:-15%; animation-duration: 95s; animation-delay: -20s; }
+.c2::before{ width:30px; height:30px; top:-14px; left:8px; }
+.c2::after{ width:24px; height:24px; top:-10px; left:32px; }
+.c3{ width:75px; height:24px; top:8%; left:-20%; animation-duration: 110s; animation-delay: -55s; }
+.c3::before{ width:36px; height:36px; top:-16px; left:10px; }
+.c3::after{ width:28px; height:28px; top:-12px; left:38px; }
+@keyframes driftCloud{ from{ transform: translateX(0); } to{ transform: translateX(140vw); } }
+
+.hero-content{
+  position: relative; z-index: 2;
+  flex: 1;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center;
+  padding: 6rem 1.5rem 2rem;
+}
+.eyebrow, .section-eyebrow{
+  font-family: var(--font-hand);
+  font-size: 1.35rem;
+  color: var(--coral-deep);
+}
+.hero-title{
+  font-size: clamp(2.2rem, 6vw, 3.8rem);
+  line-height: 1.1;
+  font-weight: 700;
+  margin: .4rem 0 1.1rem;
+}
+.hero-title span{ color: var(--tulip-deep); }
+.hero-sub{ max-width: 480px; color: var(--ink-soft); font-size: 1.05rem; line-height: 1.6; }
+
+.scroll-cue{
+  margin-top: 2.2rem;
+  background: var(--paper);
+  border: 2px solid var(--tulip);
+  border-radius: 999px;
+  padding: .7rem 1.3rem;
+  display:flex; align-items:center; gap:.5rem;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: .9rem;
+  box-shadow: 0 8px 18px rgba(242,161,0,0.18);
+  animation: bob 2.4s ease-in-out infinite;
+}
+@keyframes bob{ 0%,100%{ transform: translateY(0);} 50%{ transform: translateY(6px);} }
+
+.hero-hill{
+  position: relative; z-index:1;
+  height: 90px;
+  background: linear-gradient(180deg, var(--grass), var(--grass-deep));
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  transform: scaleX(1.3);
+}
+
+/* ---------------- secciones ---------------- */
+main section{
+  padding: 5rem 1.5rem;
+  max-width: 1000px;
+  margin: 0 auto;
+  text-align:center;
+}
+.section-title{ font-size: clamp(1.6rem, 3.4vw, 2.3rem); margin: .3rem 0 .8rem; }
+.section-desc{ max-width: 560px; margin: 0 auto 2.4rem; color: var(--ink-soft); line-height: 1.6; }
+
+/* ---------------- campo de tulipanes ---------------- */
+.field-section{
+  background: linear-gradient(180deg, var(--grass-deep), var(--grass) 12%, #F5F0DC 90%);
+  border-radius: 0 0 40px 40px;
+  padding-bottom: 3rem !important;
+}
+.field-section .section-eyebrow, .field-section .section-title{ color: #fff; }
+.field-section .section-title{ text-shadow: 0 2px 6px rgba(0,0,0,0.12); }
+.field-section .section-desc{ color: rgba(255,255,255,0.85); }
+
+.field{
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  gap: clamp(6px, 1.6vw, 18px);
+  flex-wrap: wrap;
+  padding: 2rem 0 0.5rem;
+}
+.tulip-slot{
+  background:none; border:none; padding:0;
+  display:flex; flex-direction:column; align-items:center;
+  width: 74px;
+  cursor: pointer;
+}
+.tulip-slot:focus-visible{ outline: 3px solid var(--coral); outline-offset: 4px; border-radius: 8px; }
+
+.tulip{
+  position: relative;
+  width: 60px; height: 150px;
+  display:flex; flex-direction:column; align-items:center;
+  transform-origin: bottom center;
+  animation: sway var(--sway-dur, 3.6s) ease-in-out infinite;
+  animation-delay: var(--sway-delay, 0s);
+}
+@keyframes sway{ 0%,100%{ transform: rotate(-3.5deg); } 50%{ transform: rotate(3.5deg); } }
+
+.tulip-head{ position: relative; width: 44px; height: 46px; z-index: 2; }
+.tp{
+  position:absolute; width: 22px; height: 36px;
+  background: linear-gradient(180deg, var(--tulip-light), var(--tulip) 55%, var(--tulip-deep) 100%);
+  border-radius: 50% 50% 46% 46% / 62% 62% 38% 38%;
+  box-shadow: inset -3px -3px 6px rgba(180,110,0,0.25);
+}
+.tp.c{ left: 11px; top: 0; z-index: 3; }
+.tp.l{ left: -1px; top: 8px; transform: rotate(-22deg); z-index: 2; }
+.tp.r{ left: 23px; top: 8px; transform: rotate(22deg); z-index: 2; }
+
+.tulip-leaf{
+  position:absolute; width: 34px; height: 14px;
+  background: linear-gradient(135deg, #8CC24E, var(--leaf-deep));
+  border-radius: 0 100% 0 100%;
+  z-index:1;
+}
+.tulip-leaf.left{ bottom: 44px; left: -18px; transform: rotate(18deg); }
+.tulip-leaf.right{ bottom: 30px; right: -18px; transform: rotate(-18deg) scaleX(-1); }
+
+.tulip-stem{
+  width: 5px; flex:1;
+  background: linear-gradient(var(--leaf), var(--leaf-deep));
+  border-radius: 3px;
+}
+
+.slot-hint{
+  margin-top: .6rem;
+  font-size: .74rem;
+  color: rgba(255,255,255,0.9);
+  background: rgba(0,0,0,0.15);
+  padding: .18rem .55rem;
+  border-radius: 999px;
+}
+.tulip-slot.picked .slot-hint{ display:none; }
+
+.slot-message{
+  display:none;
+  margin-top: .5rem;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-hand);
+  font-size: 1rem;
+  line-height: 1.35;
+  padding: .6rem .7rem;
+  border-radius: 10px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.18);
+  position: relative;
+  animation: tagIn .35s ease;
+}
+.slot-message::before{
+  content:"";
+  position:absolute; top:-6px; left: 50%; transform: translateX(-50%);
+  width:12px; height:12px; background: var(--paper);
+  clip-path: polygon(50% 0, 0 100%, 100% 100%);
+}
+@keyframes tagIn{ from{ opacity:0; transform: translateY(-6px);} to{ opacity:1; transform:none; } }
+.tulip-slot.picked .slot-message{ display:block; }
+
+.tulip-slot.picked .tulip{
+  animation: none;
+  transform: rotate(72deg) scale(.88);
+  opacity: .55;
+  transition: transform .55s cubic-bezier(.5,0,.6,1), opacity .55s ease;
+}
+
+/* ---------------- florero flotante ---------------- */
+.vase-widget{
+  position: sticky;
+  bottom: 14px;
+  left: 0; right:0;
+  display:flex; justify-content:center;
+  z-index: 6;
+  margin-top: -22px;
+  pointer-events:none;
+}
+.vase-count{
+  position:absolute; top: -14px;
+  background: var(--coral);
+  color: #fff;
+  font-weight: 700;
+  font-size: .78rem;
+  padding: .18rem .6rem;
+  border-radius: 999px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+.vase{
+  width: 70px; height: 78px;
+  position: relative;
+  filter: drop-shadow(0 6px 10px rgba(0,0,0,0.2));
+}
+.vase-body{
+  position:absolute; bottom:0; left:50%; transform: translateX(-50%);
+  width: 46px; height: 50px;
+  background: linear-gradient(180deg, #EADFC5, #D8C79E);
+  border-radius: 0 0 22px 22px / 0 0 30px 30px;
+  clip-path: polygon(18% 0, 82% 0, 100% 100%, 0 100%);
+}
+.vase-flowers{
+  position:absolute; bottom: 40px; left:50%; transform: translateX(-50%);
+  display:flex; justify-content:center;
+}
+.mini-tulip{ width: 16px; height: 20px; margin: 0 -4px; animation: popIn .35s cubic-bezier(.34,1.56,.64,1); }
+.mini-tulip svg{ width:100%; height:100%; }
+@keyframes popIn{ from{ transform: scale(0) translateY(6px); } to{ transform: scale(1) translateY(0); } }
+
+/* ---------------- nota personalizada ---------------- */
+.note-section{ background: var(--paper); }
+.note-maker{ max-width: 360px; margin: 0 auto; display:flex; flex-direction:column; gap:.4rem; }
+.note-maker label{ font-size:.85rem; font-weight:700; color: var(--leaf-deep); text-align:left; }
+.note-maker input{
+  font-family: var(--font-body);
+  font-size: 1rem;
+  padding: .75rem .9rem;
+  border-radius: 12px;
+  border: 2px solid #F3E3B8;
+  background:#fff;
+  color: var(--ink);
+}
+.note-maker input:focus{ outline:none; border-color: var(--tulip); box-shadow: 0 0 0 4px rgba(255,201,60,0.25); }
+.maker-actions{ display:flex; gap:.8rem; margin-top: 1.3rem; flex-wrap:wrap; justify-content:center; }
+
+.btn{ border:none; border-radius: 999px; padding: .85rem 1.7rem; font-size: .98rem; font-weight: 700; transition: transform .18s ease, box-shadow .18s ease; }
+.btn-primary{ background: linear-gradient(135deg, var(--tulip), var(--tulip-deep)); color: #4a2f00; box-shadow: 0 6px 16px rgba(242,161,0,0.35); }
+.btn-primary:hover{ transform: translateY(-2px); box-shadow: 0 10px 22px rgba(242,161,0,0.42); }
+.btn-ghost{ background: transparent; border: 2px solid var(--tulip-deep); color: var(--tulip-deep); }
+.btn-ghost:hover{ background: #FFF3D0; }
+
+.note-card{
+  margin: 2.6rem auto 0; max-width: 400px;
+  background: #fff; border-radius: 22px; padding: 2.2rem 1.8rem 1.8rem;
+  box-shadow: 0 18px 40px rgba(46,59,35,0.14);
+  animation: cardIn .45s cubic-bezier(.2,.8,.3,1);
+}
+@keyframes cardIn{ from{ opacity:0; transform: translateY(16px) scale(.97);} to{ opacity:1; transform:none; } }
+.note-tulip{ display:flex; justify-content:center; margin-bottom: .6rem; }
+.tulip-mini{ display:flex; flex-direction:column; align-items:center; width: 44px; }
+.tulip-mini .tulip-head{ width:34px; height:34px; transform: scale(.78); }
+.tulip-mini .tulip-stem{ width:4px; height: 26px; background: linear-gradient(var(--leaf), var(--leaf-deep)); border-radius:3px; }
+.note-to{ font-family: var(--font-hand); color: var(--coral-deep); font-size: 1.2rem; margin: 0 0 .5rem; }
+.note-message{ font-size: 1.05rem; line-height: 1.6; margin: 0 0 1.3rem; }
+.btn-copy{ background: #FFF3D0; border: 2px solid #F3E3B8; color: var(--ink); border-radius: 999px; padding: .55rem 1.2rem; font-size: .85rem; font-weight:700; }
+.btn-copy:hover{ border-color: var(--tulip); }
+.copy-toast{ display:inline-block; margin-left:.6rem; font-size:.82rem; color: var(--leaf-deep); font-weight:700; opacity:0; transition: opacity .25s ease; }
+.copy-toast.show{ opacity:1; }
+
+/* ---------------- ramo final ---------------- */
+.final-section{ background: linear-gradient(180deg, #FFF6D8, #FFEFC0); border-radius: 40px; }
+.final-vase{ position: relative; height: 220px; display:flex; justify-content:center; margin-bottom: 1.4rem; }
+.final-flowers{ position:absolute; bottom: 78px; left:50%; transform: translateX(-50%); display:flex; justify-content:center; }
+.final-flowers .tulip{ animation: sway var(--sway-dur, 3.6s) ease-in-out infinite; margin: 0 -6px; }
+.final-vase-body{
+  position:absolute; bottom:0; left:50%; transform: translateX(-50%);
+  width: 110px; height: 110px;
+  background: linear-gradient(180deg, #EADFC5, #C9B77E);
+  clip-path: polygon(20% 0, 80% 0, 100% 100%, 0 100%);
+  border-radius: 0 0 30px 30px;
+  box-shadow: inset 0 -10px 20px rgba(0,0,0,0.08);
+}
+.final-caption{ max-width: 520px; margin: 0 auto 2rem; color: var(--ink-soft); line-height: 1.6; font-size: 1.05rem; }
+
+/* ---------------- footer ---------------- */
+.site-footer{ text-align:center; padding: 2.2rem 1rem 3rem; color: var(--ink-soft); font-size: .88rem; background: var(--paper); }
+
+/* ---------------- responsive ---------------- */
+@media (max-width: 480px){
+  main section{ padding: 3.4rem 1rem; }
+  .tulip-slot{ width: 60px; }
+  .tulip{ width: 48px; height: 120px; }
+  .tulip-head{ width: 36px; height: 38px; }
+  .tp{ width:18px; height:30px; }
+  .tp.c{ left:9px; }
+  .tp.l{ left:-1px; top:6px; }
+  .tp.r{ left:19px; top:6px; }
+}
